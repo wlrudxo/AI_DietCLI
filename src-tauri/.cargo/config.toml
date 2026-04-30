@@ -1,0 +1,16 @@
+# Cargo configuration for faster builds
+
+[build]
+# Use all CPU cores for parallel compilation
+jobs = 8  # Adjust based on your CPU cores
+
+[target.x86_64-pc-windows-msvc]
+# Use lld linker for faster linking (install with: cargo install -f cargo-binutils)
+# rustflags = ["-C", "link-arg=-fuse-ld=lld"]
+
+# Alternative: Use rust-lld (faster than default Windows linker)
+rustflags = ["-C", "link-arg=/INCREMENTAL:NO"]
+
+# Increase incremental compilation cache
+[incremental]
+# This is enabled by default in debug mode, but we make it explicit

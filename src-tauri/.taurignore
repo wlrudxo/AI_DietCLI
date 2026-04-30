@@ -1,0 +1,23 @@
+# Files ignored by the Tauri dev watcher.
+
+# Local agent/developer notes
+CLAUDE.md
+
+# SQLite runtime data
+*.db
+*.db-shm
+*.db-wal
+
+# Runtime config
+config.json
+
+# Build artifacts
+target/**
+dist/**
+build/**
+
+# Local environment
+.env
+.env.local
+.DS_Store
+node_modules
